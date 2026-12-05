@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lolla Sree Kruti — AI &amp; Backend Engineer</title>
+  <meta name="description" content="Portfolio of Lolla Sree Kruti — ML optimization, Vision-Language Models, and FastAPI backend engineering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">K</span>
+        <span class="brand-name">Lolla Sree Kruti</span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#focus">Focus</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-pill">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy hero-animate">
+          <p class="eyebrow">IIT Bhubaneswar · B.Tech EE (2024–2028)</p>
+          <h1 class="hero-title">
+            Making AI models <em>smaller, faster,</em> and production-ready.
+          </h1>
+          <p class="hero-sub">
+            ML &amp; backend developer building quantized transformers, fine-tuned Vision-Language Models, and FastAPI services.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn-primary">View Projects</a>
+            <a href="https://github.com/Krutilolla" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub</a>
+            <a href="https://leetcode.com/u/Krutilolla/" target="_blank" rel="noopener noreferrer" class="btn-ghost">LeetCode</a>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Lolla%20Sree%20Kruti" target="_blank" rel="noopener noreferrer" class="btn-ghost">LinkedIn</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-num" data-count="48.2" data-suffix="%" data-decimals="1">48.2%</span>
+              <span class="stat-cap">Smaller model size</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" data-count="40.7" data-suffix="%" data-decimals="1">40.7%</span>
+              <span class="stat-cap">Faster CPU latency</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" data-count="0.6184" data-suffix="" data-decimals="4">0.6184</span>
+              <span class="stat-cap">Counting VQA</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" data-count="250" data-suffix="+" data-decimals="0">250+</span>
+              <span class="stat-cap">LeetCode DSA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE PLAYGROUND CARD -->
+        <div class="playground-card hero-animate delay-1" aria-label="Interactive Project Playground">
+          <div class="pg-tabs" role="tablist">
+            <button type="button" class="pg-tab is-active" data-pg="shrink" role="tab" aria-selected="true">Model Shrink</button>
+            <button type="button" class="pg-tab" data-pg="vqa" role="tab" aria-selected="false">Orbit VQA</button>
+            <button type="button" class="pg-tab" data-pg="api" role="tab" aria-selected="false">Short-Link API</button>
+          </div>
+
+          <!-- Panel 1: Model Shrink -->
+          <div class="pg-body is-visible" id="pg-shrink">
+            <div class="pg-head">
+              <span class="pg-kicker">Transformer Compression</span>
+              <span class="pg-badge">TinyBERT · DistilBERT</span>
+            </div>
+            <div class="mode-switch" role="group" aria-label="Compression mode">
+              <button type="button" class="mode-btn" data-mode="fp32">FP32</button>
+              <button type="button" class="mode-btn is-active" data-mode="int8">INT8 PTQ</button>
+              <button type="button" class="mode-btn" data-mode="distill">Distilled</button>
+            </div>
+            <div class="visual-box">
+              <div class="weight-visual">
+                <div class="weight-label">
+                  <span>Footprint</span>
+                  <strong id="v-size">132.28 MB</strong>
+                </div>
+                <div class="meter-track"><div class="meter-fill" id="v-size-bar" style="width: 51.8%"></div></div>
+              </div>
+              <div class="weight-visual">
+                <div class="weight-label">
+                  <span>CPU Latency</span>
+                  <strong id="v-lat">0.6812 s</strong>
+                </div>
+                <div class="meter-track"><div class="meter-fill fill-teal" id="v-lat-bar" style="width: 59.3%"></div></div>
+              </div>
+              <div class="weight-meta">
+                <span>Accuracy: <strong id="v-acc">83.0%</strong></span>
+                <span id="v-note">48.2% smaller · 40.7% faster</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Orbit VQA -->
+          <div class="pg-body is-hidden" id="pg-vqa">
+            <div class="pg-head">
+              <span class="pg-kicker">Satellite VQA &amp; Grounding</span>
+              <span class="pg-badge">Qwen2.5-VL-3B</span>
+            </div>
+            <div class="orbit-scene" aria-label="Interactive satellite bounding box scene">
+              <svg viewBox="0 0 360 146" class="orbit-svg">
+                <rect x="0" y="0" width="360" height="146" rx="8" fill="#f4f6fb" />
+                <path d="M0 108 L360 84" stroke="#e2e8f5" stroke-width="18" />
+                <path d="M0 108 L360 84" stroke="#cbd5e8" stroke-width="1.5" stroke-dasharray="6 5" />
+                <g class="obb-box is-selected" data-obj="aircraft" tabindex="0">
+                  <rect x="64" y="38" width="66" height="44" rx="4" fill="rgba(79,70,229,0.08)" stroke="#4f46e5" stroke-width="1.5" />
+                  <circle class="pulse-ring" cx="97" cy="60" r="9" fill="#4f46e5" opacity="0.22" />
+                  <text x="68" y="31" font-size="9" fill="#4338ca" font-family="JetBrains Mono, monospace">aircraft (3)</text>
+                </g>
+                <g class="obb-box" data-obj="tanks" tabindex="0">
+                  <rect x="210" y="24" width="84" height="46" rx="4" fill="rgba(13,148,136,0.08)" stroke="#0d9488" stroke-width="1.5" />
+                  <circle class="pulse-ring" cx="235" cy="47" r="9" fill="#0d9488" opacity="0.22" />
+                  <circle class="pulse-ring" cx="268" cy="47" r="9" fill="#0d9488" opacity="0.22" />
+                  <text x="212" y="17" font-size="9" fill="#0f766e" font-family="JetBrains Mono, monospace">storage (2)</text>
+                </g>
+              </svg>
+            </div>
+            <div class="vqa-qa" id="vqa-qa-box">
+              <div class="qa-q"><strong>Query:</strong> Count visible aircraft near the taxiway.</div>
+              <div class="qa-a">Dual OBB recall <code>0.6068</code> · Counting VQA <code>0.4734 → 0.6184</code>.</div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Short-Link API -->
+          <div class="pg-body is-hidden" id="pg-api">
+            <div class="pg-head">
+              <span class="pg-kicker">Short-Link API</span>
+              <span class="pg-badge">FastAPI · SQLAlchemy</span>
+            </div>
+            <div class="mini-api-box">
+              <div class="mini-row">
+                <input type="text" id="mini-alias-input" value="kruti-dev" aria-label="Custom alias" />
+                <select id="mini-tz-select" aria-label="Expiration state">
+                  <option value="active">Active (+7d UTC)</option>
+                  <option value="expired">Expired (-1h UTC)</option>
+                </select>
+              </div>
+              <div class="mini-btns">
+                <button type="button" id="mini-post">Create Alias</button>
+                <button type="button" id="mini-get">Test Redirect</button>
+              </div>
+              <div class="mini-status" id="mini-status">
+                Click <strong>Create Alias</strong> or <strong>Test Redirect</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Selected Work</span>
+          <h2 class="section-title">From model weights to live APIs.</h2>
+        </div>
+
+        <div class="case-grid">
+          <!-- Case 1 -->
+          <article class="case-card case-wide" data-reveal>
+            <div class="case-content">
+              <div class="case-meta">
+                <span class="tag">Multimodal AI &amp; Backend</span>
+                <span class="tag-soft">Qwen2.5-VL-3B · GroundingDINO · SAM · YOLOv8 · FastAPI</span>
+              </div>
+              <h3>Satellite Captioning, Grounding &amp; VQA</h3>
+              <p class="case-story">
+                Fused <strong>YOLOv8-M-OBB</strong> with <strong>GroundingDINO + SAM</strong>, fine-tuned <strong>Qwen2.5-VL-3B</strong>,
+                and built the real-time <strong>FastAPI + MongoDB</strong> backend service.
+              </p>
+              <div class="case-metrics">
+                <div><strong>0.6068</strong><span>Fusion Recall</span></div>
+                <div><strong>0.7375</strong><span>VRS Captioning</span></div>
+                <div><strong>0.6184</strong><span>Counting VQA</span></div>
+              </div>
+            </div>
+            <div class="case-diagram" aria-hidden="true">
+              <div class="flow-step">
+                <span class="flow-num">1</span>
+                <div><strong>Dual OBB Fusion</strong><small>YOLOv8 + GroundingDINO + SAM</small></div>
+              </div>
+              <div class="flow-line"></div>
+              <div class="flow-step">
+                <span class="flow-num">2</span>
+                <div><strong>Fine-Tuned VLM</strong><small>Qwen2.5-VL-3B reasoning</small></div>
+              </div>
+              <div class="flow-line"></div>
+              <div class="flow-step">
+                <span class="flow-num">3</span>
+                <div><strong>FastAPI + MongoDB</strong><small>Real-time query backend</small></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="case-card" data-reveal>
+            <div>
+              <div class="case-meta">
+                <span class="tag">Winter Intern · IIT BBS</span>
+                <span class="tag-soft">Nov 2025 – Jan 2026</span>
+              </div>
+              <h3>CPU Transformer Compression</h3>
+              <p class="case-story">
+                Applied <strong>INT8 quantization</strong>, structured pruning, and knowledge distillation on TinyBERT and DistilBERT for fast CPU inference.
+              </p>
+            </div>
+            <div class="case-metrics">
+              <div><strong>132.28 MB</strong><span>-48.2% size</span></div>
+              <div><strong>0.6812 s</strong><span>-40.7% latency</span></div>
+              <div><strong>84.0%</strong><span>Distilled acc</span></div>
+            </div>
+          </article>
+
+          <!-- Case 3 -->
+          <article class="case-card" data-reveal>
+            <div>
+              <div class="case-meta">
+                <span class="tag">Backend API</span>
+                <span class="tag-soft">FastAPI · SQLite · SQLAlchemy</span>
+              </div>
+              <h3>URL Shortener Service</h3>
+              <p class="case-story">
+                REST API supporting random/custom aliases, click tracking, duplicate-alias prevention, and timezone-aware expiration checks.
+              </p>
+            </div>
+            <div class="case-metrics">
+              <div><strong>Unique Guard</strong><span>No duplicate aliases</span></div>
+              <div><strong>TZ Checks</strong><span>Auto-blocks expired</span></div>
+              <div><strong>Telemetry</strong><span>Click tracking</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING FOCUS -->
+    <section id="focus" class="section section-tinted">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Engineering Focus</span>
+          <h2 class="section-title">How I build applied AI systems.</h2>
+        </div>
+
+        <div class="bento-4">
+          <div class="bento-card" data-reveal>
+            <span class="bento-idx">01</span>
+            <h4>Tool Pipelines</h4>
+            <p>Combining detectors, segmenters, and VLMs with structured prompting.</p>
+          </div>
+          <div class="bento-card" data-reveal>
+            <span class="bento-idx">02</span>
+            <h4>Grounding &amp; Recall</h4>
+            <p>Dual-pipeline fusion lifting grounding recall to <code>0.6068</code>.</p>
+          </div>
+          <div class="bento-card" data-reveal>
+            <span class="bento-idx">03</span>
+            <h4>Fast Inference</h4>
+            <p>Cutting footprint by <code>48.2%</code> and latency by <code>40.7%</code>.</p>
+          </div>
+          <div class="bento-card" data-reveal>
+            <span class="bento-idx">04</span>
+            <h4>Production APIs</h4>
+            <p>Shipping reliable FastAPI services with MongoDB and SQLAlchemy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Stack &amp; Background</span>
+          <h2 class="section-title">Toolkit &amp; milestones.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card" data-reveal>
+            <h3>Core Stack</h3>
+            <div class="pill-groups">
+              <div>
+                <span class="group-label">Languages &amp; CS</span>
+                <div class="pills">
+                  <span>Python</span><span>C</span><span>C++</span><span>DSA (250+ LeetCode)</span>
+                </div>
+              </div>
+              <div>
+                <span class="group-label">ML &amp; Multimodal</span>
+                <div class="pills">
+                  <span>PyTorch</span><span>Hugging Face</span><span>LLMs &amp; VLMs</span><span>Prompt Engineering</span>
+                  <span>Quantization</span><span>Pruning</span><span>Distillation</span>
+                </div>
+              </div>
+              <div>
+                <span class="group-label">Backend &amp; Vision</span>
+                <div class="pills">
+                  <span>FastAPI</span><span>MongoDB</span><span>SQLAlchemy</span><span>SQLite</span>
+                  <span>YOLOv8</span><span>GroundingDINO</span><span>SAM</span><span>Git</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-card" data-reveal>
+            <h3>Education &amp; Leadership</h3>
+            <ul class="clean-list">
+              <li>
+                <strong>B.Tech Electrical Engineering — IIT Bhubaneswar</strong>
+                <span>2024 – 2028 · CGPA 8.49 / 10</span>
+              </li>
+              <li>
+                <strong>Finalist, ML Hackathon — Tech Zephyr</strong>
+                <span>Oct 2025 · IIT Bhubaneswar</span>
+              </li>
+              <li>
+                <strong>Student Internship Coordinator</strong>
+                <span>May 2026 – Present · Dept. of EE, IIT Bhubaneswar</span>
+              </li>
+              <li>
+                <strong>Sponsorship Team Member</strong>
+                <span>2024 – 2025 · Ashwamedha &amp; Pravaah Fests</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    <div class="container footer-inner">
+      <div>
+        <h2 class="footer-title">Get in touch.</h2>
+        <p class="footer-sub">IIT Bhubaneswar · Open to AI/ML &amp; Backend Engineering roles.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:kruti7217@gmail.com">kruti7217@gmail.com</a>
+        <a href="tel:+917981892456">(+91) 7981892456</a>
+        <a href="https://github.com/Krutilolla" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://leetcode.com/u/Krutilolla/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        <a href="https://www.linkedin.com/search/results/all/?keywords=Lolla%20Sree%20Kruti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
